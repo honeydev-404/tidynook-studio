@@ -4,68 +4,431 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TidyNook Studio — Small-Space &amp; Renter-Friendly Home Organization</title>
+  <meta name="description" content="TidyNook Studio is a home organization editorial studio creating practical, renter-friendly storage guides, pantry systems, and compact-living inspiration.">
   <style>
     :root {
-      --bg: #f8f6f2;
-      --card: #ffffff;
-      --text: #222220;
-      --muted: #5c5b57;
-      --accent: #3d5a47;
-      --border: #e5e1d8;
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --surface-alt: #f0ebe1;
+      --text: #1f211d;
+      --muted: #585b53;
+      --accent: #365442;
+      --accent-soft: #e6efe9;
+      --border: #e2dcd0;
+      --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 48px 20px;
+      line-height: 1.65;
     }
-    main {
-      max-width: 640px;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      max-width: 1040px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 40px 32px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    h1 {
-      font-size: 1.85rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
       color: var(--accent);
+      letter-spacing: -0.01em;
     }
-    p { margin-bottom: 16px; color: var(--muted); }
-    .disclosure {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+    .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--accent); }
+
+    /* Layout */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: 56px 0; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      max-width: 760px;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.9; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Headings */
+    .section-head { margin-bottom: 28px; max-width: 680px; }
+    .section-head h2 {
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .card ul {
+      padding-left: 18px;
       font-size: 0.9rem;
       color: var(--muted);
     }
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .card li { margin-bottom: 4px; }
+
+    /* Split Band */
+    .band {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    /* App Verification Box */
+    .app-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+    .app-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-item strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .meta-item span { font-size: 0.94rem; color: var(--muted); }
+
+    /* Footer */
     footer {
-      margin-top: 24px;
-      font-size: 0.88rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 0.9rem;
       color: var(--muted);
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .disclosure {
+      max-width: 620px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>TidyNook Studio</h1>
-    <p>Curated small-space storage ideas, pantry systems, and renter-friendly home organization inspiration for modern apartments and compact homes.</p>
-    <p>This page serves as the official brand and developer information page for the <strong>TidyNook Studio Publisher</strong> internal content-scheduling tool.</p>
-    <div class="disclosure">
-      <strong>Affiliate Disclosure:</strong> As an Amazon Associate, TidyNook Studio earns from qualifying purchases.
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#365442"/>
+          <path d="M9 24V15C9 11.134 12.134 8 16 8C19.866 8 23 11.134 23 15V24" stroke="#f7f4ee" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="11.5" y1="18" x2="20.5" y2="18" stroke="#f7f4ee" stroke-width="2" stroke-linecap="round"/>
+          <line x1="11.5" y1="22" x2="20.5" y2="22" stroke="#f7f4ee" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        TidyNook Studio
+      </a>
+      <nav>
+        <a href="#guides">Room Guides</a>
+        <a href="#services">What We Do</a>
+        <a href="#app">Publisher App</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
     </div>
-    <footer>
-      <a href="privacy.html">Privacy Policy</a> &middot; &copy; 2026 TidyNook Studio
-    </footer>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Small-Space Editorial Studio</span>
+        <h1>Practical, renter-friendly home organization for compact spaces.</h1>
+        <p>
+          TidyNook Studio is an independent home organization media brand helping apartment dwellers, renters, and busy households turn tight cabinets, closets, and corners into calm, functional spaces without permanent renovations.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#guides">Explore Room Guides</a>
+          <a class="btn btn-secondary" href="#app">About Our Publishing App</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="guides">
+      <div class="container">
+        <div class="section-head">
+          <h2>Curated Room Guides &amp; Storage Systems</h2>
+          <p>Every guide focuses on measurable footprint savings, no-drill installation, and repeatable 15-minute reset habits.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-tag">Kitchen &amp; Pantry</div>
+            <h3>Vertical Pantry &amp; Cabinet Resets</h3>
+            <p>Eliminate dead vertical air inside standard apartment cabinets using clear, stackable zones.</p>
+            <ul>
+              <li>Expandable tiered spice &amp; can risers</li>
+              <li>Pull-out adhesive cabinet drawers</li>
+              <li>Clear airtight dry-goods canisters</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Bathroom &amp; Under-Sink</div>
+            <h3>Around-the-Pipe Under-Sink Storage</h3>
+            <p>Reclaim awkward vanity cabinets with L-shaped caddies and moisture-safe modular trays.</p>
+            <ul>
+              <li>Two-tier sliding under-sink organizers</li>
+              <li>No-drill over-cabinet hair tool caddies</li>
+              <li>Stackable clear skincare &amp; backup bins</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Closet &amp; Bedroom</div>
+            <h3>Small Closet &amp; Under-Bed Layouts</h3>
+            <p>Double hanging density and keep seasonal layers dust-free in compact bedroom closets.</p>
+            <ul>
+              <li>Ultra-slim non-slip velvet hangers</li>
+              <li>Hanging shelf dividers for knits &amp; bags</li>
+              <li>Low-profile under-bed rolling storage</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Entryway &amp; Hallway</div>
+            <h3>Zero-Clutter Drop-Zone Setups</h3>
+            <p>Keep keys, mail, umbrellas, and everyday shoes contained in narrow apartment foyers.</p>
+            <ul>
+              <li>Slim vertical flip-drawer shoe cabinets</li>
+              <li>Damage-free adhesive wall hooks &amp; rails</li>
+              <li>Compact entryway catchall trays</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Desk &amp; Study Nook</div>
+            <h3>Calm Compact Workspace Systems</h3>
+            <p>Clear cords and stationery off small desks so work-from-home corners stay visually quiet.</p>
+            <ul>
+              <li>Clamp-on under-desk cable management trays</li>
+              <li>Desktop pegboards &amp; vertical risers</li>
+              <li>Modular bamboo drawer dividers</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Laundry &amp; Utility</div>
+            <h3>Slim Gap Carts &amp; Utility Corners</h3>
+            <p>Put narrow 5-to-7-inch gaps beside appliances to work with mobile utility storage.</p>
+            <ul>
+              <li>Rolling 3-tier narrow gap carts</li>
+              <li>Magnetic washer-side detergent racks</li>
+              <li>Collapsible space-saving laundry hampers</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>What TidyNook Studio Offers</h2>
+          <p>We combine original editorial photography, practical room checklists, and curated everyday product finds for small homes.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Original Visual Inspiration</h3>
+            <p>We design clean, vertical room-organization visual guides tailored for visual discovery platforms and quick weekend resets.</p>
+          </div>
+          <div class="card">
+            <h3>Renter-Safe Product Curation</h3>
+            <p>We research and recommend durable, no-drill storage tools—primarily in the $20–$80 everyday range—suited for rented apartments.</p>
+          </div>
+          <div class="card">
+            <h3>Actionable Reset Checklists</h3>
+            <p>Alongside product recommendations, we publish free non-commercial decluttering checklists for pantries, nightstands, and closets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="app">
+      <div class="container">
+        <div class="section-head">
+          <h2>TidyNook Studio Publisher (Internal App)</h2>
+          <p>Information for platform reviewers and partners regarding our official publishing integration.</p>
+        </div>
+        <div class="app-box">
+          <p>
+            <strong>TidyNook Studio Publisher</strong> is a private, internal content-scheduling and analytics application built and operated solely by TidyNook Studio for our own official Pinterest Business account (<strong>@tidynookspace</strong>).
+          </p>
+          <p style="margin-top: 12px; color: var(--muted);">
+            Using standard OAuth 2.0 authorization, the application publishes original small-space home organization visual guides to our categorized boards and reads our own Pin and board analytics to understand which room guides are most helpful to readers. The application is strictly for single-account internal publishing—it does not onboard external users, access third-party user data, or sell data to any party.
+          </p>
+          <div class="app-meta">
+            <div class="meta-item">
+              <strong>App Name</strong>
+              <span>TidyNook Studio Publisher</span>
+            </div>
+            <div class="meta-item">
+              <strong>Account Scope</strong>
+              <span>Single internal Business account (@tidynookspace)</span>
+            </div>
+            <div class="meta-item">
+              <strong>Core Functions</strong>
+              <span>Original Pin scheduling &amp; own-account analytics</span>
+            </div>
+            <div class="meta-item">
+              <strong>Privacy &amp; Data</strong>
+              <span><a href="privacy.html">View Privacy Policy</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="disclosure">
+            <strong>Affiliate Disclosure:</strong> TidyNook Studio participates in affiliate marketing programs. As an Amazon Associate, we earn from qualifying purchases made through our curated links at no extra cost to you.
+          </p>
+          <p>
+            Contact: <a href="mailto:honeygotnochill00@gmail.com">honeygotnochill00@gmail.com</a> &middot; &copy; 2026 TidyNook Studio. All rights reserved.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#guides">Room Guides</a>
+          <a href="#app">Publisher App</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
